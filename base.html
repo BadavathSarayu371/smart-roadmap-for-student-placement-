@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Roadmap{% endblock %} · Career Path AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'app' if student_name else 'public' }}">
+
+{% if student_name %}
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-icon">🚀</span>
+    <div><strong>Career Path AI</strong><small>AI Career Advisor</small></div>
+  </div>
+
+  <nav class="menu">
+    {% for endpoint, icon, label in [
+        ('dashboard', '🏠', 'Dashboard'),
+        ('profile_page', '👤', 'Profile'),
+        ('assig_page', '📝', 'Assessment'),
+        ('skill_page', '📊', 'Skill Gap'),
+        ('recom_page', '💡', 'Recommendations'),
+        ('opp_page', '🎯', 'Opportunities'),
+        ('roadmap_page', '🗺️', 'Roadmap'),
+        ('prog_page', '📈', 'Progress'),
+        ('read_page', '🏆', 'Readiness'),
+        ('learning_page', '📚', 'Learning Library'),
+        ('setting_page', '⚙️', 'Settings')] %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint else '' }}">{{ icon }} {{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  <a class="logout" href="{{ url_for('logout') }}">🚪 Sign out</a>
+</aside>
+{% endif %}
+
+<main class="{{ 'main' if student_name else 'public-main' }}">
+
+  {% if student_name %}
+  <header class="topbar">
+    <form class="search" action="{{ url_for('search') }}" method="get" role="search">
+      <span>⌕</span>
+      <input type="search" name="q" value="{{ request.args.get('q', '') }}"
+             placeholder="Search: profile, roadmap, skill gap, assessment, opportunities...">
+    </form>
+    <div class="who"><span class="avatar">{{ student_name[:1]|upper }}</span>{{ student_name }}</div>
+  </header>
+
+  {% if student_profile and student_profile.career_goal %}
+  <div class="banner">
+    Saved profile: <strong>{{ student_profile.career_goal }}</strong>
+    · Experience: {{ student_profile.experience_level or 'not set' }}
+    · Skills: {{ student_profile.skills or 'none listed' }}
+    · <a href="{{ url_for('profile_page') }}">Edit profile</a>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

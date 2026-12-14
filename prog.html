@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Practice - Career Path AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #15145c, #3520a8, #5528d8);
+    color: white;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    padding: 22px 12px;
+    background: rgba(10, 8, 65, 0.55);
+    border-right: 1px solid rgba(255,255,255,.12);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo h2 {
+    font-size: 20px;
+}
+
+.logo p {
+    font-size: 12px;
+    opacity: .65;
+    margin-top: 4px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    margin: 5px 0;
+}
+
+.menu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.menu a.active {
+    background: rgba(143,103,255,.65);
+}
+
+.logout {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    overflow-y: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.search {
+    width: 340px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.08);
+    color: white;
+    outline: none;
+}
+
+.search::placeholder {
+    color: rgba(255,255,255,.5);
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.notification {
+    font-size: 18px;
+}
+
+.user-name {
+    font-weight: bold;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #8055ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* HEADER */
+.header {
+    margin-bottom: 22px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    font-size: 13px;
+    opacity: .65;
+}
+
+/* CAREER TARGET */
+.target {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    margin-bottom: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.target-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.target-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: rgba(124,77,255,.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.target h3 {
+    font-size: 14px;
+}
+
+.target p {
+    font-size: 11px;
+    opacity: .6;
+    margin-top: 4px;
+}
+
+.target-match {
+    color: #6df0bd;
+    font-size: 12px;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 15px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.stat-icon {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.stat h2 {
+    font-size: 21px;
+}
+
+.stat p {
+    font-size: 10px;
+    opacity: .6;
+    margin-top: 3px;
+}
+
+/* SECTION */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.section-title h2 {
+    font-size: 18px;
+}
+
+.section-title span {
+    font-size: 11px;
+    opacity: .55;
+}
+
+/* LANGUAGE CARDS */
+.languages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.language-card {
+    padding: 17px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    transition: .2s;
+}
+
+.language-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,.11);
+}
+
+.language-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+}
+
+.language-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: rgba(124,77,255,.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.language-card h3 {
+    font-size: 14px;
+}
+
+.language-card small {
+    font-size: 10px;
+    opacity: .55;
+}
+
+.progress {
+    height: 6px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+    overflow: hidden;
+    margin: 10px 0 6px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: #8c63ff;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    opacity: .65;
+}
+
+.practice-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#7547ff,#9b6cff);
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* PROBLEM SECTION */
+.problem-container {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.problem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px;
+    margin-bottom: 9px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.05);
+}
+
+.problem:last-child {
+    margin-bottom: 0;
+}
+
+.problem-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.problem-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(124,77,255,.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+}
+
+.problem h3 {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.problem p {
+    font-size: 9px;
+    opacity: .5;
+}
+
+.difficulty {
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 9px;
+}
+
+.easy {
+    color: #6df0bd;
+    background: rgba(52,211,153,.12);
+}
+
+.medium {
+    color: #ffd66d;
+    background: rgba(255,214,109,.12);
+}
+
+.solve {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(124,77,255,.35);
+    color: white;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .languages {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .menu {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .menu li {
+        flex-shrink: 0;
+    }
+
+    .logout {
+        display: none;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .topbar {
+     user-arealay: block;
+    }
+
+    .search {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .languages {
+        grid-template-columns: 1fr;
+    }
+
+    .target {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>🚀 Career Path AI</h2>
+        <p>AI Career Advisor</p>
+    </div>
+
+    <ul class="menu">
+
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/profile">👤 Profile</a></li>
+        <li><a href="/assessment">📝 Assessment</a></li>
+        <li><a href="/skill.html">📊 Skill Gap</a></li>
+        <li><a href="/recommendations.html">💡 Recommendations</a></li>
+        <li><a href="/opportunities.html">🎯 Opportunities</a></li>
+        <li><a href="/roadmap">📖 Roadmap</a></li>
+        <li><a href="/progress.html">📈 Progress</a></li>
+        <li><a href="/readiness.html">🏆 Readiness</a></li>
+        <li><a href="/settings">⚙️ Settings</a></li>
+
+        <li class="logout">
+            <a href="/">🚪 Logout</a>
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+    <div class="topbar">
+
+        <input
+            class="search"
+            type="text"
+            placeholder="🔍 Search problems..."
+        >
+       
+        <div class="user-area">
+            <span class="notification">🔔</span>
+            <div class="avatar">
+                {{ student_name[:1]|upper }}
+            </div>
+            <span class="user-name">
+                {{ student_name }}
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>💻 Programming Practice</h1>
+
+        <p>
+            Improve your coding skills and prepare for
+            technical placement assessments.
+        </p>
+
+    </div>
+
+
+    <!-- TARGET -->
+    <div class="target">
+
+        <div class="target-left">
+
+            <div class="target-icon">
+                🎯
+            </div>
+
+            <div>
+                <h3>Practice Goal</h3>
+                <p>Java Backend Developer</p>
+            </div>
+
+        </div>
+
+        <div class="target-match">
+            AI Personalized Practice ✓
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">🔥</div>
+            <h2>12</h2>
+            <p>Day Streak</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">✅</div>
+            <h2>48</h2>
+            <p>Problems Solved</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <h2>72%</h2>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🏆</div>
+            <h2>Intermediate</h2>
+            <p>Current Level</p>
+        </div>
+
+    </div>
+
+
+    <!-- LANGUAGES -->
+    <div class="section-title">
+
+        <h2>📚 Practice by Language</h2>
+
+        <span>Recommended for you</span>
+
+    </div>
+
+
+    <div class="languages">
+
+
+        <!-- JAVA -->
+        <div class="language-card">
+
+            <div class="language-top">
+
+                <div class="language-icon">
+                    ☕
+                </div>
+
+                <div>
+                    <h3>Java</h3>
+                    <small>Recommended</small>
+                </div>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:72%">
+                </div>
+
+            </div>
+
+            <div class="progress-text">
+                <span>72% Complete</span>
+                <span>36/50</span>
+            </div>
+
+            <button
+                class="practice-btn"
+                onclick="startPractice('Java')">
+
+                Practice Java →
+
+            </button>
+
+        </div>
+
+
+        <!-- PYTHON -->
+        <div class="language-card">
+
+            <div class="language-top">
+
+                <div class="language-icon">
+                    🐍
+                </div>
+
+                <div>
+                    <h3>Python</h3>
+                    <small>Optional</small>
+                </div>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:45%">
+                </div>
+
+            </div>
+
+            <div class="progress-text">
+                <span>45% Complete</span>
+                <span>18/40</span>
+            </div>
+
+            <button
+                class="practice-btn"
+                onclick="startPractice('Python')">
+
+                Practice Python →
+
+            </button>
+
+        </div>
+
+
+        <!-- C++ -->
+        <div class="language-card">
+
+            <div class="language-top">
+
+                <div class="language-icon">
+                    ⚙️
+                </div>
+
+                <div>
+                    <h3>C / C++</h3>
+                    <small>Foundation</small>
+                </div>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:30%">
+                </div>
+
+            </div>
+
+            <div class="progress-text">
+                <span>30% Complete</span>
+                <span>12/40</span>
+            </div>
+
+            <button
+                class="practice-btn"
+                onclick="startPractice('C/C++')">
+
+                Practice C/C++ →
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROBLEMS -->
+    <div class="section-title">
+
+        <h2>🔥 Recommended Problems</h2>
+
+        <span>Based on your skill level</span>
+
+    </div>
+
+
+    <div class="problem-container">
+
+
+        <div class="problem">
+
+            <div class="problem-left">
+
+                <div class="problem-number">
+                    01
+                </div>
+
+                <div>
+                    <h3>Two Sum</h3>
+                    <p>Arrays • HashMap • Java</p>
+                </div>
+
+            </div>
+
+            <span class="difficulty easy">
+                Easy
+            </span>
+
+            <button
+                class="solve"
+                onclick="solveProblem('Two Sum')">
+
+                Solve
+
+            </button>
+
+        </div>
+
+
+        <div class="problem">
+
+            <div class="problem-left">
+
+                <div class="problem-number">
+                    02
+                </div>
+
+                <div>
+                    <h3>Valid Parentheses</h3>
+                    <p>Stack • Strings • Java</p>
+                </div>
+
+            </div>
+
+            <span class="difficulty easy">
+                Easy
+            </span>
+
+            <button
+                class="solve"
+                onclick="solveProblem('Valid Parentheses')">
+
+                Solve
+
+            </button>
+
+        </div>
+
+
+        <div class="problem">
+
+            <div class="problem-left">
+
+                <div class="problem-number">
+                    03
+                </div>
+
+                <div>
+                    <h3>Longest Substring</h3>
+                    <p>Strings • Sliding Window</p>
+                </div>
+
+            </div>
+
+            <span class="difficulty medium">
+                Medium
+            </span>
+
+            <button
+                class="solve"
+                onclick="solveProblem('Longest Substring')">
+
+                Solve
+
+            </button>
+
+        </div>
+
+
+        <div class="problem">
+
+            <div class="problem-left">
+
+                <div class="problem-number">
+                    04
+                </div>
+
+                <div>
+                    <h3>Binary Tree Traversal</h3>
+                    <p>Trees • DFS • BFS</p>
+                </div>
+
+            </div>
+
+            <span class="difficulty medium">
+                Medium
+            </span>
+
+            <button
+                class="solve"
+                onclick="solveProblem('Binary Tree Traversal')">
+
+                Solve
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script>
+
+function startPractice(language) {
+
+    alert(
+        "🚀 Starting " +
+        language +
+        " practice!"
+    );
+
+}
+
+function solveProblem(problem) {
+
+    alert(
+        "💻 Opening problem:\n\n" +
+        problem
+    );
+
+}
+
+</script>
+
+</body>
+</html>

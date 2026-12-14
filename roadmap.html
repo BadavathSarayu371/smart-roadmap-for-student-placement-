@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap - AI Career Advisor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f4f6f8,
+                    #e9edf1
+                );
+
+            color: #20252a;
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+
+            padding: 30px 20px 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+
+            font-weight: 400;
+        }
+
+        .header h1 span {
+            font-weight: 700;
+        }
+
+        .header p {
+            margin-top: 8px;
+
+            color: #697178;
+
+            font-size: 13px;
+        }
+
+        /* ROADMAP LINE */
+
+        .roadmap-line {
+            width: 85%;
+
+            margin: 35px auto 45px;
+
+            border-top: 2px dotted #b9c0c5;
+        }
+
+        /* MAIN */
+
+        .roadmap-container {
+
+            width: 1100px;
+
+            max-width: 94%;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1.25fr 1fr;
+
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        .card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.08);
+
+            overflow: hidden;
+        }
+
+        /* CARD HEADER */
+
+        .card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 18px;
+
+            border-bottom: 1px solid #eeeeee;
+
+            color: #596168;
+
+            font-size: 15px;
+        }
+
+        .icon {
+
+            width: 27px;
+            height: 27px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #718691;
+
+            color: white;
+
+            font-size: 13px;
+        }
+
+        .green {
+            background: #35a653;
+        }
+
+        /* CARD CONTENT */
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .job-title {
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .experience {
+            font-size: 11px;
+
+            color: #6a7075;
+
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            color: #737a80;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        /* SKILLS */
+
+        .skill {
+
+            padding: 11px 0;
+
+            border-bottom: 1px solid #eeeeee;
+
+            font-size: 12px;
+        }
+
+        /* SUGGESTION */
+
+        .suggestion {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding: 12px;
+
+            margin-bottom: 8px;
+
+            border: 1px solid #edf0f2;
+
+            border-radius: 7px;
+        }
+
+        .suggestion-name {
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+        .suggestion-type {
+
+            font-size: 8px;
+
+            color: #777;
+        }
+
+        .add-button {
+
+            padding: 6px 12px;
+
+            border-radius: 15px;
+
+            border: 1px solid #67a6c7;
+
+            background: white;
+
+            color: #3680a6;
+
+            cursor: pointer;
+
+            font-size: 9px;
+
+            white-space: nowrap;
+        }
+
+        .add-button:hover {
+
+            background: #eef8fc;
+        }
+
+        /* NEXT CAREER */
+
+        .next-job {
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .help-link {
+
+            display: inline-block;
+
+            margin-bottom: 27px;
+
+            color: #2484b3;
+
+            font-size: 11px;
+
+            text-decoration: none;
+        }
+
+        .help-link:hover {
+            text-decoration: underline;
+        }
+
+        /* BUTTON */
+
+        .advice-button {
+
+            display: block;
+
+            margin: 35px auto;
+
+            padding: 10px 25px;
+
+            border: none;
+
+            border-radius: 20px;
+
+            background: #168bc3;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 11px;
+        }
+
+        .advice-button:hover {
+
+            background: #087bad;
+        }
+
+        /* BACK BUTTON */
+
+        .back-button {
+
+            display: block;
+
+            width: fit-content;
+
+            margin: 35px auto;
+
+            padding: 10px 24px;
+
+            border-radius: 20px;
+
+            background: #5b58d5;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 11px;
+        }
+
+        .back-button:hover {
+            background: #4845bd;
+        }
+
+        /* PRIVACY */
+
+        .privacy {
+
+            text-align: center;
+
+            margin: 30px;
+
+            color: #5b91aa;
+
+            font-size: 9px;
+
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .roadmap-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+      <h1>
+           Hi <span>{{ student_name }}</span>, here is your Career Roadmap
+        </h1>
+
+        <p>
+            Your personalized career growth path
+        </p>
+
+    </header>
+
+
+    <!-- ROADMAP LINE -->
+
+    <div class="roadmap-line"></div>
+
+
+    <!-- ADVICE -->
+
+    <button
+        class="advice-button"
+        onclick="viewAdvice()">
+
+        View Career Advice
+
+    </button>
+
+
+    <!-- ROADMAP -->
+
+    <main class="roadmap-container">
+
+
+        <!-- CURRENT JOB -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div class="icon">
+                    💼
+                </div>
+
+                Current Job Role
+
+            </div>
+
+
+            <div class="card-content">
+
+                <div class="job-title">
+                    Senior Analyst
+                </div>
+
+                <div class="experience">
+                    Experience: 5 Years
+                </div>
+
+
+                <div class="section-title">
+                    Your Skills
+                </div>
+
+
+                <div class="skill">
+                    Data Analysis
+                </div>
+
+                <div class="skill">
+                    Problem-Solving
+                </div>
+
+                <div class="skill">
+                    Communication
+                </div>
+
+                <div class="skill">
+                    Project Management
+                </div>
+
+                <div class="skill">
+                    Technical Skills
+                </div>
+
+                <div class="skill">
+                    Leadership
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAREER SUGGESTIONS -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div class="icon">
+                    ☷
+                </div>
+
+                Career Suggestions
+
+            </div>
+
+
+            <div class="card-content">
+
+                <div class="section-title">
+                    Suggested Job Roles
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div>
+                        <div class="suggestion-name">
+                            Data Science Manager
+                        </div>
+
+                        <div class="suggestion-type">
+                            Data Science
+                        </div>
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="addPath('Data Science Manager')">
+
+                        Add to Path
+
+                    </button>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div>
+                        <div class="suggestion-name">
+                            Business Intelligence Manager
+                        </div>
+
+                        <div class="suggestion-type">
+                            Business Intelligence
+                        </div>
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="addPath('Business Intelligence Manager')">
+
+                        Add to Path
+
+                    </button>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div>
+                        <div class="suggestion-name">
+                            Analytics Director
+                        </div>
+
+                        <div class="suggestion-type">
+                            Business Analytics
+                        </div>
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="addPath('Analytics Director')">
+
+                        Add to Path
+
+                    </button>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div>
+                        <div class="suggestion-name">
+                            Chief Data Officer
+                        </div>
+
+                        <div class="suggestion-type">
+                            Executive Family
+                        </div>
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="addPath('Chief Data Officer')">
+
+                        Add to Path
+
+                    </button>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div>
+                        <div class="suggestion-name">
+                            Product Manager
+                        </div>
+
+                        <div class="suggestion-type">
+                            Technical Project Management
+                        </div>
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="addPath('Product Manager')">
+
+                        Add to Path
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEXT CAREER MOVE -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div class="icon green">
+                    💼
+                </div>
+
+                Next Career Move
+
+            </div>
+
+
+            <div class="card-content">
+
+                <div class="next-job">
+                    Data Science Manager
+                </div>
+
+
+                <a
+                    href="#"
+                    class="help-link"
+                    onclick="helpJob(event)">
+
+                    Help Get Me This Job
+
+                </a>
+
+
+                <div class="section-title">
+                    Skill to Develop
+                </div>
+
+
+                <div class="skill">
+                    Data Governance
+                </div>
+
+                <div class="skill">
+                    Strategic Thinking
+                </div>
+
+                <div class="skill">
+                    Strategic Thinking
+                </div>
+
+                <div class="skill">
+                    Project Management
+                </div>
+
+                <div class="skill">
+                    Project Management
+                </div>
+
+                <div class="skill">
+                    Leadership
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- BACK TO DASHBOARD -->
+
+    <a
+        href="/dashboard"
+        class="back-button">
+
+        ← Back to Dashboard
+
+    </a>
+
+
+    <!-- PRIVACY -->
+
+    <div class="privacy">
+
+        CareerRoadmap Privacy Policy
+
+    </div>
+
+
+    <script>
+
+        function viewAdvice() {
+
+            alert(
+                "Your personalized career advice is ready!"
+            );
+
+        }
+
+
+        function addPath(job) {
+
+            alert(
+                job + " added to your career path!"
+            );
+
+        }
+
+
+        function helpJob(event) {
+
+            event.preventDefault();
+
+            alert(
+                "Your preparation plan for Data Science Manager will open."
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Advisor - Sign In</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(94, 75, 190, 0.35), transparent 35%),
+                radial-gradient(circle at 80% 70%, rgba(77, 53, 190, 0.35), transparent 35%),
+                linear-gradient(135deg, #292263, #352d8c, #40239a);
+            color: white;
+        }
+
+        .container {
+            width: 400px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .login-card {
+            padding: 36px 36px 38px;
+            border-radius: 27px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .logo-box {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(100, 100, 255, 0.12);
+            border: 1px solid rgba(150, 150, 255, 0.30);
+            font-size: 30px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #c7c7e8;
+            margin-bottom: 29px;
+        }
+
+        .tabs {
+            display: flex;
+            width: 100%;
+            height: 46px;
+            padding: 4px;
+            margin-bottom: 29px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .tab {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #aaa9d4;
+            transition: 0.25s;
+        }
+
+        .tab.active {
+            color: white;
+            background: #6262ed;
+        }
+
+        .tab:hover {
+            color: white;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c8c8e6;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8585c8;
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 44px;
+            outline: none;
+            border-radius: 14px;
+            border: 1px solid rgba(150, 150, 255, 0.25);
+            background: rgba(255, 255, 255, 0.055);
+            color: white;
+            font-size: 12px;
+        }
+
+        input::placeholder {
+            color: #aaa9d4;
+        }
+
+        input:focus {
+            border-color: #7777f5;
+        }
+
+        .eye {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8585c8;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .signin-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 52px;
+            margin-top: 1px;
+            border: none;
+            border-radius: 14px;
+            background: #5b58d5;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .signin-button:hover {
+            background: #6865e8;
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            text-align: left;
+            color: #ffaaaa;
+            font-size: 12px;
+            margin: -5px 0 15px;
+        }
+
+        .signup-text {
+            margin-top: 19px;
+            font-size: 11px;
+            color: #999ac2;
+        }
+
+        .signup-text a {
+            color: #d4d3fa;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #9293bd;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 10px;
+            color: #7375a9;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 30px 23px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="login-card">
+
+        <div class="logo-box">🧠</div>
+
+        <h1 class="title">Career Advisor</h1>
+
+        <p class="subtitle">
+            Your personalised growth platform
+        </p>
+
+        <!-- SIGN IN / SIGN UP TABS -->
+        <div class="tabs">
+
+            <a href="{{ url_for('login_page') }}" class="tab active">
+                Sign In
+            </a>
+
+            <a href="{{ url_for('signup_page') }}" class="tab">
+                Sign Up
+            </a>
+
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form method="POST" action="{{ url_for('login_page') }}">
+
+            <!-- NAME / USERNAME -->
+            <div class="form-group">
+
+                <label for="username">NAME</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">♙</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">PASSWORD</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">♧</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <span
+                        class="eye"
+                        onclick="togglePassword()">
+                        ◉
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- LOGIN ERROR MESSAGE -->
+            {% if error %}
+                <p class="error-message">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <!-- SIGN IN BUTTON -->
+            <button type="submit" class="signin-button">
+                → &nbsp; Sign In
+            </button>
+
+        </form>
+
+        <!-- SIGN UP LINK -->
+        <div class="signup-text">
+
+            Don't have an account?
+
+            <a href="{{ url_for('signup_page') }}">
+                Sign up
+            </a>
+
+        </div>
+
+        <!-- HOME LINK -->
+        <a href="{{ url_for('home') }}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <div class="footer">
+        Passwords are hashed and stored securely
+        · No email required
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+        } else {
+            password.type = "password";
+        }
+
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Assessment</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(120deg, #19145c, #3020a1, #5526c8);
+    color: white;
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 270px;
+    background: #130f50;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo small {
+    display: block;
+    font-size: 13px;
+    color: #bdb9ec;
+    margin-top: 5px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: white;
+    border-radius: 12px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #6242c5;
+}
+
+.main {
+    flex: 1;
+    padding: 28px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.search {
+    width: 400px;
+    max-width: 100%;
+    padding: 15px;
+    border: 1px solid #6652bd;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    color: white;
+}
+
+.search::placeholder {
+    color: #d1c9f7;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #8852ed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.page-title {
+    margin-bottom: 8px;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #c9c4f1;
+    margin-bottom: 25px;
+}
+
+.assignment-banner {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.assignment-banner h3 {
+    margin-bottom: 7px;
+}
+
+.assignment-banner p {
+    color: #c7c2ef;
+    font-size: 13px;
+}
+
+.timer {
+    background: #5635b7;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #a36bff;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.quiz-card {
+    max-width: 1100px;
+    margin: auto;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+    padding: 32px;
+}
+
+.question-label {
+    color: #c6b6ff;
+    font-size: 13px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.question-text {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: rgba(255,255,255,0.13);
+}
+
+.option.selected {
+    background: rgba(131,91,244,0.35);
+    border: 1px solid #9b77ff;
+}
+
+.option-letter {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.option input {
+    display: none;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #6545ca;
+}
+
+button:hover {
+    background: #8059eb;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.next-btn {
+    background: #8750ed;
+}
+
+.submit-btn {
+    background: #16a879;
+}
+
+.start-card,
+.result-card {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.start-card h2,
+.result-card h2 {
+    margin-bottom: 15px;
+}
+
+.start-card p,
+.result-card p {
+    color: #d0caf4;
+    margin-bottom: 25px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-score {
+    font-size: 52px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: #b99aff;
+}
+
+.review {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.review-item {
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 12px;
+}
+
+.correct {
+    color: #5de5a5;
+}
+
+.wrong {
+    color: #ff9292;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 210px;
+    }
+}
+
+@media(max-width:650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .assignment-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .question-text {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">
+        🚀 Career Path AI
+        <small>AI Career Advisor</small>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('profile_page') }}">👤 Profile</a>
+    <a href="{{ url_for('assig_page') }}" class="active">📝 Assignment</a>
+    <a href="{{ url_for('skill_page') }}">📊 Skill Gap</a>
+    <a href="{{ url_for('recom_page') }}">💡 Recommendations</a>
+    <a href="{{ url_for('opp_page') }}">🎯 Opportunities</a>
+    <a href="{{ url_for('roadmap_page') }}">📖 Roadmap</a>
+    <a href="{{ url_for('prog_page') }}">📈 Progress</a>
+    <a href="{{ url_for('read_page') }}">🏆 Readiness</a>
+    <a href="{{ url_for('setting_page') }}">⚙️ Settings</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <input class="search" placeholder="🔍 Search..." id="searchInput">
+        <div class="user">
+            <span>🔔</span>
+            <div class="avatar">{{ initials }}</div>
+            <span>{{ name }}</span>
+        </div>
+    </div>
+
+    <h1 class="page-title">📝 Skill Assessment</h1>
+    <p class="subtitle">Test your current knowledge and discover the skills you need to improve.</p>
+
+    <div class="assignment-banner">
+        <div>
+            <h3>🎯 Java Backend Developer Assessment</h3>
+            <p>10 Questions • Java • SQL • DSA • Backend</p>
+        </div>
+        <div class="timer" id="timer">⏱️ 20:00</div>
+    </div>
+
+    <div class="progress-info">
+        <span id="questionProgress">Question 1 of 10</span>
+        <span id="percentage">0% Completed</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- START SCREEN -->
+    <div class="quiz-card start-card" id="startScreen">
+        <h2>Ready to Start Your Assignment?</h2>
+        <p>Answer all 10 questions. Your score will be displayed after submission.</p>
+        <button class="next-btn" onclick="startQuiz()">Start Assignment →</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div class="quiz-card hidden" id="quizScreen">
+        <div class="question-label">
+            <span id="questionNumber">QUESTION 01</span>
+            <span>JAVA • BACKEND</span>
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+
+        <div id="optionsContainer"></div>
+
+        <div class="buttons">
+            <button id="prevBtn" onclick="previousQuestion()">← Previous</button>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            <button class="submit-btn hidden" id="submitBtn" onclick="submitQuiz()">Submit Assignment</button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="quiz-card result-card hidden" id="resultScreen">
+        <h2>🎉 Assignment Completed!</h2>
+        <p>Your assessment result</p>
+        <div class="result-score" id="scoreDisplay"></div>
+        <p id="resultMessage"></p>
+        <div id="reviewContainer" class="review"></div>
+        <br>
+        <button onclick="restartQuiz()">Try Again</button>
+        <button onclick="location.href='{{ url_for('dashboard') }}'">Go to Dashboard</button>
+    </div>
+
+</main>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "What is Java?",
+        options: ["A database", "A programming language", "An operating system", "A web browser"],
+        answer: 1
+    },
+    {
+        question: "Which keyword is used to inherit a class in Java?",
+        options: ["implements", "inherits", "extends", "super"],
+        answer: 2
+    },
+    {
+        question: "Which data type stores true or false?",
+        options: ["int", "boolean", "String", "float"],
+        answer: 1
+    },
+    {
+        question: "What is SQL used for?",
+        options: ["Styling websites", "Managing databases", "Creating images", "Operating hardware"],
+        answer: 1
+    },
+    {
+        question: "Which SQL command retrieves data?",
+        options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+        answer: 2
+    },
+    {
+        question: "What is method overriding?",
+        options: [
+            "Creating multiple classes",
+            "Redefining a parent method in a child class",
+            "Deleting a method",
+            "Calling a constructor"
+        ],
+        answer: 1
+    },
+    {
+        question: "Which structure follows FIFO?",
+        options: ["Stack", "Tree", "Queue", "Graph"],
+        answer: 2
+    },
+    {
+        question: "Which collection stores unique elements in Java?",
+        options: ["List", "Set", "Array", "Queue"],
+        answer: 1
+    },
+    {
+        question: "What does HTTP stand for?",
+        options: [
+            "HyperText Transfer Protocol",
+            "High Transfer Text Program",
+            "Host Transfer Technology Protocol",
+            "Hyper Tool Transfer Process"
+        ],
+        answer: 0
+    },
+    {
+        question: "Which keyword prevents inheritance in Java?",
+        options: ["static", "private", "final", "void"],
+        answer: 2
+    }
+];
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+let timerInterval;
+let timeLeft = 20 * 60;
+let quizStarted = false;
+
+function startQuiz() {
+    quizStarted = true;
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+    startTimer();
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
+
+    document.getElementById("questionText").textContent = q.question;
+
+    document.getElementById("questionProgress").textContent =
+        "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+    const percentage = Math.round(((currentQuestion + 1) / questions.length) * 100);
+
+    document.getElementById("percentage").textContent = percentage + "% Completed";
+    document.getElementById("progressFill").style.width = percentage + "%";
+
+    const optionsContainer = document.getElementById("optionsContainer");
+    optionsContainer.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const letter = String.fromCharCode(65 + index);
+
+        const label = document.createElement("label");
+        label.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
+
+        label.innerHTML = `
+            <input type="radio" name="answer" value="${index}"
+                ${answers[currentQuestion] === index ? "checked" : ""}>
+            <span class="option-letter">${letter}</span>
+            <span>${option}</span>
+        `;
+
+        label.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(label);
+    });
+
+    document.getElementById("prevBtn").disabled = currentQuestion === 0;
+
+    if (currentQuestion === questions.length - 1) {
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("submitBtn").classList.remove("hidden");
+    } else {
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("submitBtn").classList.add("hidden");
+    }
+}
+
+function selectAnswer(index) {
+    answers[currentQuestion] = index;
+    showQuestion();
+}
+
+function nextQuestion() {
+    if (answers[currentQuestion] === null) {
+        alert("Please select an answer before continuing.");
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+}
+
+
+async function submitQuiz() {
+    if (answers[currentQuestion] === null) {
+        alert("Please select an answer.");
+        return;
+    }
+
+    const unanswered = answers.filter(a => a === null).length;
+
+    if (unanswered > 0) {
+        alert("Please answer all " + questions.length + " questions. " + unanswered + " remaining.");
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    const answerData = {};
+
+    answers.forEach((answer, index) => {
+        answerData[index + 1] = answer;
+    });
+
+    try {
+        const response = await fetch("/api/assessment/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                answers: answerData
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.error || "Failed to save assessment.");
+            return;
+        }
+
+        document.getElementById("quizScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.remove("hidden");
+
+        document.getElementById("scoreDisplay").textContent =
+            result.score + " / " + result.total;
+
+        const percent = result.percentage;
+
+        let message = "";
+
+        if (percent >= 80) {
+            message = "Excellent! You have a strong understanding of backend concepts.";
+        } else if (percent >= 60) {
+            message = "Good job! Keep practicing to improve your skills.";
+        } else {
+            message = "Keep learning! Practice these topics and try again.";
+        }
+
+        document.getElementById("resultMessage").textContent =
+            percent + "% — " + message;
+
+        const review = document.getElementById("reviewContainer");
+        review.innerHTML = "<h3>Answer Review</h3>";
+
+        questions.forEach((q, index) => {
+            const correct = answers[index] === q.answer;
+
+            const div = document.createElement("div");
+            div.className = "review-item";
+
+            div.innerHTML = `
+                <strong>Q${index + 1}: ${q.question}</strong><br>
+                <span class="${correct ? "correct" : "wrong"}">
+                    ${correct ? "✓ Correct" : "✗ Incorrect"}
+                </span><br>
+                Your answer: ${q.options[answers[index]]}<br>
+                Correct answer: ${q.options[q.answer]}
+            `;
+
+            review.appendChild(div);
+        });
+
+        alert("Assessment score saved successfully!");
+
+    } catch (error) {
+        alert("Unable to save your score. Please try again.");
+        console.error(error);
+    }
+}
+
+
+function restartQuiz() {
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+    timeLeft = 20 * 60;
+    quizStarted = false;
+
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("startScreen").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width = "0%";
+    document.getElementById("questionProgress").textContent = "Question 1 of 10";
+    document.getElementById("percentage").textContent = "0% Completed";
+    document.getElementById("timer").textContent = "⏱️ 20:00";
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        document.getElementById("timer").textContent =
+            "⏱️ " + minutes + ":" + String(seconds).padStart(2, "0");
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("Time is up!");
+            submitQuiz();
+        }
+    }, 1000);
+}
+
+/* Dashboard navigation search */
+document.getElementById("searchInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        const query = this.value.toLowerCase().trim();
+
+        const routes = {
+            "dashboard": "{{ url_for('dashboard') }}",
+            "profile": "{{ url_for('profile_page') }}",
+            "assessment": "{{ url_for('assig_page') }}",
+            "assignment": "{{ url_for('assig_page') }}",
+            "skill gap": "{{ url_for('skill_page') }}",
+            "recommendations": "{{ url_for('recom_page') }}",
+            "opportunities": "{{ url_for('opp_page') }}",
+            "roadmap": "{{ url_for('roadmap_page') }}",
+            "progress": "{{ url_for('prog_page') }}",
+            "readiness": "{{ url_for('read_page') }}",
+            "settings": "{{ url_for('setting_page') }}"
+        };
+
+        for (const key in routes) {
+            if (query.includes(key)) {
+                window.location.href = routes[key];
+                return;
+            }
+        }
+
+        alert("Page not found. Try Dashboard, Profile, Assessment, Skill Gap, Opportunities, or Roadmap.");
+    }
+});
+</script>
+
+</body>
+</html>

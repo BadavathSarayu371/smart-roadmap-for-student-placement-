@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Path AI - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #11145f;
+            color: white;
+        }
+
+        /* =========================
+           MAIN LAYOUT
+        ========================= */
+
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+
+            background:
+                radial-gradient(
+                    circle at 70% 10%,
+                    rgba(77, 48, 210, 0.35),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #15166c,
+                    #11175d,
+                    #16136b
+                );
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+
+            padding: 22px 12px;
+
+            border-right: 1px solid rgba(255,255,255,0.12);
+
+            background: rgba(20, 24, 105, 0.65);
+
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 0 12px;
+
+            margin-bottom: 34px;
+        }
+
+        .rocket {
+            font-size: 32px;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #aaaee5;
+        }
+
+        /* SIDEBAR MENU */
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu a {
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 0 15px;
+
+            border-radius: 13px;
+
+            text-decoration: none;
+
+            color: #c6c8f0;
+
+            font-size: 14px;
+
+            transition: 0.25s;
+        }
+
+        .menu a:hover {
+            background: rgba(100, 75, 230, 0.25);
+            color: white;
+        }
+
+        .menu a.active {
+            background:
+                linear-gradient(
+                    90deg,
+                    #5634c7,
+                    #3f25ad
+                );
+
+            color: white;
+
+            box-shadow:
+                0 5px 20px rgba(60,40,190,0.3);
+        }
+
+        .menu-icon {
+            width: 24px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* LOGOUT */
+
+        .logout {
+            position: absolute;
+            bottom: 18px;
+
+            width: 208px;
+
+            border-top: 1px solid rgba(255,255,255,0.1);
+
+            padding-top: 17px;
+        }
+
+        .logout a {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 10px 15px;
+
+            color: #b6b8e9;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+        .logout-icon {
+            color: #ff657d;
+            font-size: 20px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 18px 26px 30px;
+
+            overflow: hidden;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .search {
+            width: 360px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 16px;
+
+            border-radius: 25px;
+
+            background: rgba(255,255,255,0.07);
+
+            border: 1px solid rgba(130,130,255,0.25);
+
+            color: #8d91d1;
+        }
+
+        .search span {
+            font-size: 19px;
+            margin-right: 10px;
+        }
+
+        .search input {
+            flex: 1;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 13px;
+        }
+
+        .search input::placeholder {
+            color: #999cd1;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .notification {
+            position: relative;
+
+            font-size: 22px;
+
+            color: #c8c9ef;
+        }
+
+        .notification-dot {
+            position: absolute;
+
+            width: 9px;
+            height: 9px;
+
+            right: -2px;
+            top: 0;
+
+            border-radius: 50%;
+
+            background: #ff627e;
+        }
+
+        .avatar-small {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #9b6cff,
+                    #6045db
+                );
+
+            font-weight: 700;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            color: #a7aad9;
+        }
+
+        /* =========================
+           TOP SUMMARY
+        ========================= */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns: 1.55fr 1.65fr;
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+        }
+
+        .welcome {
+            min-height: 165px;
+
+            border-radius: 17px;
+
+            padding: 25px 20px;
+
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(58,40,173,0.8),
+                    rgba(55,36,210,0.85)
+                );
+
+            border: 1px solid rgba(120,110,255,0.25);
+
+            overflow: hidden;
+        }
+
+        .welcome-avatar {
+            width: 76px;
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a873ff,
+                    #6049e9
+                );
+
+            font-size: 22px;
+            font-weight: 700;
+
+            flex-shrink: 0;
+
+            margin-right: 18px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            color: #c4c6eb;
+        }
+
+        /* STAT CARDS */
+
+        .summary-stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 10px;
+        }
+
+        .stat-card {
+            min-width: 0;
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(37,50,143,0.85),
+                    rgba(28,38,116,0.8)
+                );
+
+            border: 1px solid rgba(110,115,235,0.23);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: rgba(93,72,213,0.45);
+
+            font-size: 21px;
+
+            margin-bottom: 9px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #aaaedb;
+
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+
+            line-height: 1.25;
+        }
+
+        .progress {
+            height: 8px;
+
+            margin-top: 12px;
+
+            background: rgba(255,255,255,0.1);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2bd9ec,
+                    #9c6aff
+                );
+        }
+
+        /* =========================
+           TWO COLUMN CONTENT
+        ========================= */
+
+        .content-grid {
+            display: grid;
+
+            grid-template-columns: 1.65fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           GENERIC CARD
+        ========================= */
+
+        .card {
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(31,37,125,0.92),
+                    rgba(27,31,105,0.95)
+                );
+
+            border: 1px solid rgba(110,115,235,0.22);
+
+            box-shadow:
+                0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        /* =========================
+           CAREER GOAL
+        ========================= */
+
+        .goal-card {
+            padding: 20px;
+
+            min-height: 176px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .heading-left {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .heading-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #633ce0,
+                    #4222b3
+                );
+
+            font-size: 23px;
+        }
+
+        .card-heading h3 {
+            font-size: 16px;
+
+            margin-bottom: 5px;
+        }
+
+        .card-heading p {
+            color: #b1b4e2;
+            font-size: 12px;
+        }
+
+        .edit {
+            border: 1px solid rgba(160,150,255,0.25);
+
+            background: rgba(100,80,220,0.3);
+
+            color: white;
+
+            padding: 8px 14px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+        }
+
+        .goal-description {
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            color: #b9bce8;
+        }
+
+        /* =========================
+           QUICK STATS
+        ========================= */
+
+        .quick-card {
+            padding: 20px;
+
+            min-height: 176px;
+        }
+
+        .quick-items {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            margin-top: 20px;
+        }
+
+        .quick-item {
+            text-align: center;
+
+            border-right:
+                1px solid rgba(255,255,255,0.1);
+        }
+
+        .quick-item:last-child {
+            border-right: none;
+        }
+
+        .quick-icon {
+            font-size: 20px;
+
+            margin-bottom: 10px;
+        }
+
+        .quick-number {
+            font-size: 16px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .quick-label {
+            font-size: 10px;
+
+            color: #aeb1dd;
+        }
+
+        /* =========================
+           OPPORTUNITIES
+        ========================= */
+
+        .opportunities {
+            padding: 16px;
+
+            min-height: 495px;
+        }
+
+        .view-all {
+            color: #bfc2ed;
+
+            font-size: 11px;
+
+            text-decoration: none;
+        }
+
+        .opportunity {
+            min-height: 91px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 12px;
+
+            margin-bottom: 9px;
+
+            border-radius: 14px;
+
+            background: rgba(36,43,133,0.75);
+
+            border: 1px solid rgba(100,110,220,0.2);
+        }
+
+        .opportunity-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6e36e9,
+                    #4c28bd
+                );
+
+            font-size: 22px;
+
+            margin-right: 14px;
+
+            flex-shrink: 0;
+        }
+
+        .opportunity-info {
+            flex: 1;
+        }
+
+        .opportunity-type {
+            font-size: 10px;
+
+            color: #aeb1e2;
+
+            margin-bottom: 5px;
+        }
+
+        .opportunity-name {
+            font-size: 14px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 5px 9px;
+
+            border-radius: 15px;
+
+            background: #3649a0;
+
+            color: #d3d6f6;
+
+            font-size: 9px;
+        }
+
+        .match {
+            color: #42efba;
+
+            border: 1px solid #16b88a;
+
+            border-radius: 15px;
+
+            padding: 5px 9px;
+
+            font-size: 10px;
+
+            white-space: nowrap;
+
+            margin-right: 15px;
+        }
+
+        .go-button {
+            width: 31px;
+            height: 31px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(150,160,255,0.25);
+
+            background: #29398f;
+
+            color: white;
+
+            cursor: pointer;
+
+            flex-shrink: 0;
+        }
+
+        /* =========================
+           SKILL GAP
+        ========================= */
+
+        .skill-card {
+            padding: 20px;
+
+            min-height: 495px;
+        }
+
+        .skill-row {
+            margin-bottom: 23px;
+        }
+
+        .skill-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 9px;
+
+            font-size: 12px;
+        }
+
+        .skill-percent {
+            color: #d1d3f4;
+        }
+
+        .skill-progress {
+            height: 10px;
+
+            border-radius: 10px;
+
+            background: rgba(100,100,200,0.3);
+
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #8664ff,
+                    #6850ec
+                );
+        }
+
+        .analysis-button {
+            width: 100%;
+
+            height: 51px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #6448ed,
+                    #7145f4
+                );
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            margin-top: 3px;
+        }
+
+        .analysis-button:hover {
+            filter: brightness(1.1);
+        }
+
+        /* =========================
+           LEARNING ROADMAP
+        ========================= */
+
+        .learning {
+            padding: 19px;
+
+            min-height: 220px;
+        }
+
+        .full-roadmap {
+            color: #e1e2f9;
+
+            font-size: 11px;
+
+            text-decoration: none;
+        }
+
+        .steps {
+            display: flex;
+
+            position: relative;
+
+            margin-top: 28px;
+        }
+
+        .steps::before {
+            content: "";
+
+            position: absolute;
+
+            top: 17px;
+
+            left: 7%;
+
+            right: 7%;
+
+            height: 2px;
+
+            background: #565bc0;
+        }
+
+        .step {
+            flex: 1;
+
+            position: relative;
+
+            text-align: center;
+
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+
+            margin: 0 auto 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border: 2px solid #7d83dd;
+
+            background: #252b89;
+
+            font-weight: 700;
+
+            font-size: 14px;
+        }
+
+        .step.completed .step-number {
+            background: #24d7a2;
+
+            border-color: #24d7a2;
+        }
+
+        .step.active .step-number {
+            background: #754cff;
+
+            border-color: #ad8aff;
+        }
+
+        .step-title {
+            font-size: 11px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .step-description {
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            color: #aeb1df;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 15px 8px;
+            }
+
+            .brand-text,
+            .menu-text,
+            .logout-text {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .logout {
+                width: 54px;
+            }
+
+            .summary-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                overflow-x: auto;
+            }
+
+            .step {
+                min-width: 130px;
+            }
+
+            .steps::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .main {
+                padding: 10px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                height: auto;
+                gap: 10px;
+                align-items: stretch;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .user-area {
+                justify-content: flex-end;
+            }
+
+            .welcome {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .welcome-avatar {
+                margin: 0 0 12px;
+            }
+
+            .summary-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quick-items {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .quick-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .opportunity {
+                flex-wrap: wrap;
+            }
+
+            .match {
+                margin-left: 60px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="rocket">
+                🚀
+            </div>
+
+            <div class="brand-text">
+
+                <h1>
+                    Career Path Guidance
+                </h1>
+
+                <p>
+                     Career Advisor
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="/dashboard" class="active">
+                <span class="menu-icon">⌂</span>
+                <span class="menu-text">Dashboard</span>
+            </a>
+
+            <a href="/profile">
+                <span class="menu-icon">♟</span>
+                <span class="menu-text">Profile</span>
+            </a>
+
+            <a href="/assessment">
+                <span class="menu-icon">▤</span>
+                <span class="menu-text">Assessment</span>
+            </a>
+
+            <a href="/skill.html">
+                <span class="menu-icon">▥</span>
+                <span class="menu-text">Skill Gap</span>
+            </a>
+
+            <a href="/recommendations.html">
+                <span class="menu-icon">💡</span>
+                <span class="menu-text">Recommendations</span>
+            </a>
+
+            <a href="/opportunities.html">
+                <span class="menu-icon">🎯</span>
+                <span class="menu-text">Opportunities</span>
+            </a>
+
+            <a href="/roadmap">
+                <span class="menu-icon">🗺️</span>
+                <span class="menu-text">Roadmap</span>
+            </a>
+
+            <a href="/progress.html">
+                <span class="menu-icon">↗</span>
+                <span class="menu-text">Progress</span>
+            </a>
+
+            <a href="/readiness.html">
+                <span class="menu-icon">🏆</span>
+                <span class="menu-text">Readiness</span>
+            </a>
+
+            <a href="/settings">
+                <span class="menu-icon">⚙</span>
+                <span class="menu-text">Settings</span>
+            </a>
+
+        </nav>
+
+
+        <div class="logout">
+
+            <a href="/">
+
+                <span class="logout-icon">
+                    ⇥
+                </span>
+
+                <span class="logout-text">
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN
+    ================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <form class="search"
+      action="{{ url_for('search') }}"
+      method="GET">
+
+    <span>⌕</span>
+
+    <input
+        type="search"
+        name="q"
+        placeholder="Search anything..."
+        autocomplete="off"
+        required
+    >
+</form>
+
+
+            <div class="user-area">
+
+    <div class="notification">
+        🔔
+    </div>
+
+    <div class="avatar-small">
+        {{ initials[:1] }}
+    </div>
+
+    <span class="user-name">
+        {{ name }}
+    </span>
+
+</div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             WELCOME + STATS
+        ================================================== -->
+
+        <section class="summary">
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome">
+
+                <div class="welcome-avatar">
+                    {{ name[:1]|upper }}
+                </div>
+
+                <div>
+                    <h2>
+                       Good Morning, {{ name }}! 👋
+                            </h2>
+
+                    <p>
+                        Here's your personalized career progress
+                        and next steps.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="summary-stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎯
+                    </div>
+
+                    <div class="stat-label">
+                        Career Goal
+                    </div>
+
+                    <div class="stat-value">
+                        Java Backend<br>
+                        Developer
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📈
+                    </div>
+
+                    <div class="stat-label">
+                        Profile Completion
+                    </div>
+
+                    <div class="stat-value">
+                        100%
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            class="progress-bar"
+                            style="width:100%">
+                        </div>
+                    </div>
+
+                </div>
+
+<div class="stat-card">
+
+    <div class="stat-icon">
+        ⭐
+    </div>
+
+    <div class="stat-label">
+        Assignment Score
+    </div>
+
+    <div class="stat-value">
+        {{ assignment_score }}%
+    </div>
+
+    <div class="progress">
+        <div
+            class="progress-bar"
+            style="width:{{ assignment_score }}%">
+        </div>
+    </div>
+
+</div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🗺️
+                    </div>
+
+                    <div class="stat-label">
+                        Roadmap Progress
+                    </div>
+
+                    <div class="stat-value">
+                        40%
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            class="progress-bar"
+                            style="width:40%">
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CAREER GOAL + QUICK STATS
+        ================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- CAREER GOAL -->
+
+            <div class="card goal-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <div class="heading-icon">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Your Career Goal
+                            </h3>
+
+                            <p>
+                                Java Backend Developer
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="edit">
+                        Edit
+                    </button>
+
+                </div>
+
+
+                <p class="goal-description">
+
+                    Build scalable backend systems using Java,
+                    Spring Boot and modern technologies.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- QUICK STATS -->
+
+            <div class="card quick-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <div class="heading-icon">
+                            📊
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Quick Stats
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-items">
+
+
+                    <div class="quick-item">
+
+                        <div class="quick-icon">
+                            💼
+                        </div>
+
+                        <div class="quick-number">
+                            5
+                        </div>
+
+                        <div class="quick-label">
+                            Opportunities
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-item">
+
+                        <div class="quick-icon">
+                            ▱
+                        </div>
+
+                        <div class="quick-number">
+                            12
+                        </div>
+
+                        <div class="quick-label">
+                            Skills Identified
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-item">
+
+                        <div class="quick-icon">
+                            ☷
+                        </div>
+
+                        <div class="quick-number">
+                            3
+                        </div>
+
+                        <div class="quick-label">
+                            Roadmap Steps
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-item">
+
+                        <div class="quick-icon">
+                            🎯
+                        </div>
+
+                        <div class="quick-number">
+                            1
+                        </div>
+
+                        <div class="quick-label">
+                            Goal
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             OPPORTUNITIES + SKILL GAP
+        ================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- RECOMMENDED OPPORTUNITIES -->
+
+            <div class="card opportunities">
+
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <div class="heading-icon">
+                            💡
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Recommended Opportunities
+                            </h3>
+
+                            <p>
+                                Based on your profile, assessment
+                                and career goal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="/opportunities.html"
+                        class="view-all">
+
+                        View All →
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- OPPORTUNITY 1 -->
+
+                <div class="opportunity">
+
+                    <div class="opportunity-icon">
+                        💼
+                    </div>
+
+                    <div class="opportunity-info">
+
+                        <div class="opportunity-type">
+                            Internship
+                        </div>
+
+                        <div class="opportunity-name">
+                            Spring Boot Backend Internship
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Java
+                            </span>
+
+                            <span class="tag">
+                                Spring Boot
+                            </span>
+
+                            <span class="tag">
+                                REST API
+                            </span>
+
+                            <span class="tag">
+                                SQL
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="match">
+                        93% Match
+                    </div>
+
+                    <button
+                        class="go-button"
+                        onclick="openOpportunity()">
+
+                        →
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- OPPORTUNITY 2 -->
+
+                <div class="opportunity">
+
+                    <div class="opportunity-icon">
+                        📖
+                    </div>
+
+                    <div class="opportunity-info">
+
+                        <div class="opportunity-type">
+                            Course
+                        </div>
+
+                        <div class="opportunity-name">
+                            Spring Boot for Java Developers
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Java
+                            </span>
+
+                            <span class="tag">
+                                Spring Boot
+                            </span>
+
+                            <span class="tag">
+                                REST API
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="match">
+                        89% Match
+                    </div>
+
+                    <button
+                        class="go-button"
+                        onclick="openOpportunity()">
+
+                        →
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- OPPORTUNITY 3 -->
+
+                <div class="opportunity">
+
+                    <div class="opportunity-icon">
+                        💻
+                    </div>
+
+                    <div class="opportunity-info">
+
+                        <div class="opportunity-type">
+                            Project
+                        </div>
+
+                        <div class="opportunity-name">
+                            Java Employee Management System
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Java
+                            </span>
+
+                            <span class="tag">
+                                Spring Boot
+                            </span>
+
+                            <span class="tag">
+                                SQL
+                            </span>
+
+                            <span class="tag">
+                                API
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="match">
+                        84% Match
+                    </div>
+
+                    <button
+                        class="go-button"
+                        onclick="openOpportunity()">
+
+                        →
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- OPPORTUNITY 4 -->
+
+                <div class="opportunity">
+
+                    <div class="opportunity-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <div class="opportunity-info">
+
+                        <div class="opportunity-type">
+                            Practice
+                        </div>
+
+                        <div class="opportunity-name">
+                            Java DSA Interview Practice
+                        </div>
+
+                        <div class="tags">
+
+                            <span class="tag">
+                                Arrays
+                            </span>
+
+                            <span class="tag">
+                                Strings
+                            </span>
+
+                            <span class="tag">
+                                Trees
+                            </span>
+
+                            <span class="tag">
+                                Graphs
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="match">
+                        82% Match
+                    </div>
+
+                    <button
+                        class="go-button"
+                        onclick="openOpportunity()">
+
+                        →
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SKILL GAP -->
+
+            <div class="card skill-card">
+
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <div class="heading-icon">
+                            📊
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Skill Gap
+                            </h3>
+
+                            <p>
+                                Areas to focus on for your target role
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="skill-row">
+
+                    <div class="skill-top">
+
+                        <span>
+                            Spring Boot
+                        </span>
+
+                        <span class="skill-percent">
+                            60%
+                        </span>
+
+                    </div>
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-fill"
+                            style="width:60%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-top">
+
+                        <span>
+                            DSA
+                        </span>
+
+                        <span class="skill-percent">
+                            45%
+                        </span>
+
+                    </div>
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-fill"
+                            style="width:45%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-top">
+
+                        <span>
+                            System Design
+                        </span>
+
+                        <span class="skill-percent">
+                            30%
+                        </span>
+
+                    </div>
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-fill"
+                            style="width:30%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-top">
+
+                        <span>
+                            MySQL
+                        </span>
+
+                        <span class="skill-percent">
+                            20%
+                        </span>
+
+                    </div>
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-fill"
+                            style="width:20%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-top">
+
+                        <span>
+                            Docker
+                        </span>
+
+                        <span class="skill-percent">
+                            15%
+                        </span>
+
+                    </div>
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-fill"
+                            style="width:15%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    class="analysis-button"
+                    href="/skill.html">
+                    View Detailed Analysis →
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             LEARNING ROADMAP
+        ================================================== -->
+
+        <section class="card learning">
+
+
+            <div class="card-heading">
+
+                <div class="heading-left">
+
+                    <div class="heading-icon">
+                        🗺️
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Your Learning Roadmap
+                        </h3>
+
+                        <p>
+                            Step by step guide to achieve your career goal
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="/roadmap"
+                    class="full-roadmap">
+
+                    View Full Roadmap →
+
+                </a>
+
+            </div>
+
+
+
+            <!-- STEPS -->
+
+            <div class="steps">
+
+
+                <!-- STEP 1 -->
+
+                <div class="step completed">
+
+                    <div class="step-number">
+                        ✓
+                    </div>
+
+                    <div class="step-title">
+                        1. Strengthen Basics
+                    </div>
+
+                    <div class="step-description">
+                        Java, OOP, Collections
+                        <br>
+                        (1-2 weeks)
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="step active">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <div class="step-title">
+                        2. Learn Spring Boot
+                    </div>
+
+                    <div class="step-description">
+                        REST APIs, Database
+                        <br>
+                        (2-4 weeks)
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <div class="step-title">
+                        3. Build Projects
+                    </div>
+
+                    <div class="step-description">
+                        Real-world Projects
+                        <br>
+                        (3-6 weeks)
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        4
+                    </div>
+
+                    <div class="step-title">
+                        4. Practice & Prepare
+                    </div>
+
+                    <div class="step-description">
+                        DSA, Mock Interviews
+                        <br>
+                        (2-4 weeks)
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 5 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        5
+                    </div>
+
+                    <div class="step-title">
+                        5. Get Placed
+                    </div>
+
+                    <div class="step-description">
+                        Apply & Grow
+                        <br>
+                        (Ongoing)
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+    function openOpportunity() {
+
+        alert(
+            "Opening opportunity details..."
+        );
+
+    }
+
+
+    function viewAnalysis() {
+
+        alert(
+            "Opening detailed skill gap analysis..."
+        );
+
+    }
+
+
+</script>
+
+</body>
+</html>

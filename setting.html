@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Career Path AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #15145c, #3520a8, #5528d8);
+    color: white;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    padding: 25px 14px;
+    background: rgba(15, 12, 75, 0.55);
+    border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+.logo p {
+    margin-top: 5px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    margin: 7px 0;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.menu a.active {
+    background: rgba(137, 99, 255, 0.65);
+}
+
+.logout {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    padding: 35px;
+    max-width: 1200px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    opacity: 0.7;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(125, 80, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.section-header p {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: span 2;
+}
+
+label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+select option {
+    color: #222;
+}
+
+/* NOTIFICATION */
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.setting-info p {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* TOGGLE */
+
+.switch {
+    position: relative;
+    width: 48px;
+    height: 25px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #7c4dff;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(23px);
+}
+
+/* THEME */
+
+.theme-options {
+    display: flex;
+    gap: 15px;
+}
+
+.theme {
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    cursor: pointer;
+    text-align: center;
+}
+
+.theme:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.theme.active {
+    border: 2px solid #a17aff;
+    background: rgba(124,77,255,0.25);
+}
+
+.theme span {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.theme p {
+    font-size: 12px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.save {
+    background: linear-gradient(135deg, #7547ff, #9c6cff);
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .menu li {
+        flex-shrink: 0;
+    }
+
+    .logout {
+        display: none;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: span 1;
+    }
+
+    .theme-options {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>🚀 Career Path AI</h2>
+        <p>AI Career Advisor</p>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="/dashboard">🏠 Dashboard</a>
+        </li>
+
+        <li>
+            <a href="/profile">👤 Profile</a>
+        </li>
+
+        <li>
+            <a href="/assessment">📝 Assessment</a>
+        </li>
+
+        <li>
+            <a href="/skill.html">📊 Skill Gap</a>
+        </li>
+
+        <li>
+            <a href="/recommendations.html">💡 Recommendations</a>
+        </li>
+
+        <li>
+            <a href="/opportunities.html">🎯 Opportunities</a>
+        </li>
+
+        <li>
+            <a href="/roadmap">📖 Roadmap</a>
+        </li>
+
+        <li>
+            <a href="/progress.html">📈 Progress</a>
+        </li>
+
+        <li>
+            <a href="/readiness.html">🏆 Readiness</a>
+        </li>
+
+        <li>
+            <a href="/settings" class="active">⚙️ Settings</a>
+        </li>
+
+        <li class="logout">
+            <a href="/">🚪 Logout</a>
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="header">
+        <h1>⚙️ Settings</h1>
+        <p>Manage your account, career preferences and notifications.</p>
+    </div>
+
+
+    <!-- ACCOUNT -->
+
+    <div class="settings-card">
+
+    <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+            <h2>Account Settings</h2>
+            <p>Manage your personal account information</p>
+        </div>
+    </div>
+
+    <form id="accountSettingsForm" method="POST" action="{{ url_for('setting_page') }}">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ student_profile.name or student_name or '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ student_profile.email or '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    value="{{ student_profile.username or '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Enter phone number"
+                >
+            </div>
+
+        </div>
+
+
+    </form>
+
+</div>
+
+    <!-- CAREER PREFERENCES -->
+
+    <div class="settings-card">
+
+        <div class="section-header">
+
+            <div class="section-icon">🎯</div>
+
+            <div>
+                <h2>Career Preferences</h2>
+                <p>Tell AI what kind of career you want</p>
+            </div>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Target Career</label>
+
+                <select>
+                    <option>Java Backend Developer</option>
+                    <option>Frontend Developer</option>
+                    <option>Full Stack Developer</option>
+                    <option>Data Scientist</option>
+                    <option>AI / ML Engineer</option>
+                    <option>Cloud Engineer</option>
+                    <option>Cyber Security Analyst</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label>Experience Level</label>
+
+                <select>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+
+            </div>
+
+            <div class="form-group full">
+
+                <label>Preferred Learning Goal</label>
+
+                <input
+                    type="text"
+                    value="Get placement as a Java Backend Developer"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="settings-card">
+
+        <div class="section-header">
+
+            <div class="section-icon">🔔</div>
+
+            <div>
+                <h2>Notifications</h2>
+                <p>Control what updates you receive</p>
+            </div>
+
+        </div>
+
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>AI Recommendations</h3>
+                <p>Receive new course and learning recommendations.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>Internship Opportunities</h3>
+                <p>Get notified about relevant internships.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>Roadmap Reminders</h3>
+                <p>Receive reminders about pending roadmap tasks.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>Placement Alerts</h3>
+                <p>Get important placement preparation updates.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- APPEARANCE -->
+
+    <div class="settings-card">
+
+        <div class="section-header">
+
+            <div class="section-icon">🎨</div>
+
+            <div>
+                <h2>Appearance</h2>
+                <p>Choose how Career Path AI looks</p>
+            </div>
+
+        </div>
+
+
+        <div class="theme-options">
+
+            <div class="theme active" onclick="selectTheme(this)">
+                <span>🌙</span>
+                <p>Dark Mode</p>
+            </div>
+
+            <div class="theme" onclick="selectTheme(this)">
+                <span>☀️</span>
+                <p>Light Mode</p>
+            </div>
+
+            <div class="theme" onclick="selectTheme(this)">
+                <span>💻</span>
+                <p>System Default</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECURITY -->
+
+    <div class="settings-card">
+
+        <div class="section-header">
+
+            <div class="section-icon">🔒</div>
+
+            <div>
+                <h2>Security</h2>
+                <p>Keep your account secure</p>
+            </div>
+
+        </div>
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>Password</h3>
+                <p>Change your account password.</p>
+            </div>
+
+            <button class="cancel" onclick="changePassword()">
+                Change Password
+            </button>
+
+        </div>
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+                <h3>Two-Factor Authentication</h3>
+                <p>Add an extra layer of account security.</p>
+            </div>
+
+            <button class="cancel" onclick="enable2FA()">
+                Enable
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <button class="cancel" onclick="cancelChanges()">
+            Cancel
+        </button>
+
+      <button type="submit" form="accountSettingsForm" class="save">
+    Save Changes
+</button>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script>
+
+function selectTheme(element) {
+
+    document.querySelectorAll(".theme")
+        .forEach(theme => theme.classList.remove("active"));
+
+    element.classList.add("active");
+}
+
+
+function saveSettings() {
+
+    alert("✅ Your settings have been saved successfully!");
+
+}
+
+
+function cancelChanges() {
+
+    alert("Changes cancelled.");
+
+}
+
+
+function changePassword() {
+
+    alert("🔒 Password change page will open here.");
+
+}
+
+
+function enable2FA() {
+
+    alert("🔐 Two-factor authentication setup will open here.");
+
+}
+
+</script>
+
+</body>
+</html>

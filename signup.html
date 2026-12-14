@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - AI Career Advisor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(120, 100, 255, 0.25), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(90, 70, 230, 0.25), transparent 35%),
+                linear-gradient(135deg, #25205f, #38309a, #342287);
+            padding: 30px 0;
+        }
+
+        .signup-wrapper {
+            width: 400px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .signup-card {
+            padding: 34px 36px;
+            border-radius: 26px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+        }
+
+        .logo-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(100,100,255,0.15);
+            border: 1px solid rgba(150,150,255,0.35);
+            font-size: 30px;
+        }
+
+        .logo-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .logo-subtitle {
+            font-size: 13px;
+            color: #c4c5e8;
+            margin-bottom: 26px;
+        }
+
+        .tabs {
+            display: flex;
+            width: 100%;
+            padding: 4px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 11px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #aaa9d8;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            color: white;
+            background: #6363ed;
+            box-shadow: 0 4px 15px rgba(70,70,220,0.35);
+        }
+
+        .tab:hover {
+            color: white;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c5c6e8;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8585c7;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 40px 0 43px;
+            border-radius: 13px;
+            outline: none;
+            border: 1px solid rgba(150,150,255,0.25);
+            background: rgba(255,255,255,0.06);
+            color: white;
+            font-size: 12px;
+        }
+
+        .form-group input::placeholder {
+            color: #aaa9d8;
+        }
+
+        .form-group input:focus {
+            border-color: #8585ff;
+            box-shadow: 0 0 0 2px rgba(100,100,255,0.12);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8585c7;
+            font-size: 14px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            height: 50px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6363ed, #5551d5);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(75,70,220,0.3);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(75,70,220,0.45);
+        }
+
+        .login-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #999ac8;
+        }
+
+        .login-text a {
+            color: #d1d0ff;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #9293c2;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .home-link:hover {
+            color: white;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            color: #7778ae;
+            font-size: 10px;
+        }
+
+        .error-message {
+            color: #ffd1d1;
+            background: rgba(255,0,0,0.12);
+            border: 1px solid rgba(255,150,150,0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .signup-card {
+                padding: 28px 22px;
+            }
+
+            .logo-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-wrapper">
+
+        <div class="signup-card">
+
+            <div class="logo-icon">🧠</div>
+
+            <h1 class="logo-title"> Career Advisor</h1>
+
+            <p class="logo-subtitle">
+                Your personalised growth platform
+            </p>
+
+            <div class="tabs">
+
+                <a href="{{ url_for('login_page') }}" class="tab">
+                    Sign In
+                </a>
+
+                <a href="{{ url_for('signup_page') }}" class="tab active">
+                    Sign Up
+                </a>
+
+            </div>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <!-- SIGNUP FORM -->
+            <form method="POST" action="{{ url_for('signup_page') }}">
+
+                <div class="form-group">
+
+                    <label for="name">FULL NAME</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="username">USERNAME</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            required
+                        >
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♧</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create your password"
+                            required
+                            minlength="8"
+                        >
+
+                        <span
+                            class="password-toggle"
+                            onclick="togglePassword('password')">
+                            👁
+                        </span>
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">CONFIRM PASSWORD</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♧</span>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                            minlength="8"
+                        >
+
+                        <span
+                            class="password-toggle"
+                            onclick="togglePassword('confirmPassword')">
+                            👁
+                        </span>
+
+                    </div>
+                </div>
+
+                <button type="submit" class="signup-btn">
+                    → &nbsp; Create Account
+                </button>
+
+            </form>
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('login_page') }}">
+                    Sign In
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('home') }}" class="home-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+        <div class="footer-text">
+            Your information is securely protected
+        </div>
+
+    </div>
+
+    <script>
+
+        function togglePassword(id) {
+
+            const password = document.getElementById(id);
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+
+        }
+
+        document.querySelector("form").addEventListener("submit", function(event) {
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("Passwords do not match.");
+            }
+
+            if (password.length < 8) {
+                event.preventDefault();
+                alert("Password must contain at least 8 characters.");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
